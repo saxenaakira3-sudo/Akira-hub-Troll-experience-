@@ -1,0 +1,227 @@
+-- Wait for server stream synchronization safely
+if not game:IsLoaded() then
+    game.Loaded:Wait()
+end
+
+-- Initialize Hyper-Smooth UI Engine
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- Base Context Variables
+local Player = game.Players.LocalPlayer
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local SpeedEnabled = false
+local CustomSpeed = 16
+local InfJumpEnabled = false
+local FruitESPEnabled = false
+local SpeedConnection, JumpConnection
+
+local cloneref = cloneref or function(o) return o end
+local UISRef = cloneref(UserInputService)
+local RunRef = cloneref(RunService)
+
+local GameIdNum = game.GameId
+local GameIdStr = tostring(GameIdNum)
+local StorageFolder = workspace:FindFirstChild("Fruits") or workspace
+
+---------------------------------------------------------------------------
+-- [ MAIN WINDOW COMPILER WITH CUSTOM LOADING TEXT ]
+---------------------------------------------------------------------------
+local Window = Rayfield:CreateWindow({
+   Name = "⚔️ Akira Hub Universal | Matrix v8.6 ⚔️",
+   LoadingTitle = "Akira Hub | Free and Keyless by Akira", -- Your signature text!
+   LoadingSubtitle = "Performance Profile: Ultra-Smooth Engine",
+   ConfigurationSaving = { Enabled = false },
+   KeySystem = false
+})
+
+-- Create Clean Tabs
+local EngineTab = Window:CreateTab("Master Engines", 4483362458)
+local SnipeTab = Window:CreateTab("Fruit Sniper", 4483362458)
+local TrollTab = Window:CreateTab("Troll Matrix", 4483362458) -- Dedicated Troll Section
+local MovementTab = Window:CreateTab("Keyless Tweaks", 4483362458)
+
+Rayfield:Notify({
+   Title = "Akira Hub Updated",
+   Content = "Version 8.6 loaded. New Troll modules patched in!",
+   Duration = 4
+})
+
+-- ========================================================================
+-- [ MASTER ENGINES TAB: SOLIX & SPEED HUB X & REDZHUB ]
+-- ========================================================================
+EngineTab:CreateSection("Solix Hub Bypass Core")
+
+EngineTab:CreateButton({
+   Name = "⚡ Launch Solix Engine Bypass",
+   Callback = function()
+       Rayfield:Notify({Title = "Nexus Injector", Content = "Clearing UI cache & running Solix...", Duration = 2})
+       task.wait(0.5)
+       Rayfield:Destroy() -- Smooth memory dump to prevent mobile lag
+       pcall(function()
+           loadstring(game:HttpGet("https://sdkapi-public.luarmor.net/library.lua"))()
+       end)
+   end,
+})
+
+EngineTab:CreateSection("Speed Hub X Network Stream")
+
+EngineTab:CreateButton({
+   Name = "🚀 Launch Speed Hub X Network",
+   Callback = function()
+       Rayfield:Notify({Title = "Nexus Injector", Content = "Querying Speed Hub live repository...", Duration = 2})
+       task.wait(0.5)
+       Rayfield:Destroy()
+       pcall(function()
+           loadstring(game:HttpGet("https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/GameList.lua"))()
+       end)
+   end,
+})
+
+EngineTab:CreateSection("RedzHub Core")
+
+EngineTab:CreateButton({
+   Name = "🦊 Launch RedzHub Blox Fruits Engine",
+   Callback = function()
+       Rayfield:Notify({Title = "Nexus Injector", Content = "Redirecting execution payload...", Duration = 2})
+       task.wait(0.5)
+       Rayfield:Destroy()
+       pcall(function()
+           loadstring(game:HttpGet("https://raw.githubusercontent.com/huy384/redzHub/refs/heads/main/redzHub.lua"))()
+       end)
+   end,
+})
+
+-- ========================================================================
+-- [ UPDATED TROLL TAB: c00lkid FIX & NEW UTILITIES ]
+-- ========================================================================
+TrollTab:CreateSection("Universal Exploit Packages")
+
+TrollTab:CreateButton({
+   Name = "💀 Launch John Doe Universal Suite",
+   Callback = function()
+       Rayfield:Notify({Title = "Nexus Injector", Content = "Fetching rawscripts repository...", Duration = 2})
+       task.wait(0.5)
+       pcall(function()
+           loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-John-Doe-131661"))()
+       end)
+   end,
+})
+
+TrollTab:CreateSection("The New c00lkid Core")
+
+TrollTab:CreateButton({
+   Name = "🎭 Execute Working c00lkid GUI v1",
+   Callback = function()
+       Rayfield:Notify({Title = "Troll Matrix", Content = "Injecting updated c00lguiv1 stream...", Duration = 2})
+       task.wait(0.5)
+       pcall(function()
+           -- Fully updated working link provided by Akira
+           loadstring(game:HttpGet("https://raw.githubusercontent.com/cfsmi2/c00lguiv1/refs/heads/main/Main.lua", true))()
+       end)
+   end,
+})
+
+TrollTab:CreateSection("Server Interactivity Tools")
+
+TrollTab:CreateButton({
+   Name = "🔪 Ingest Knife Grab Package (Requires R6 Rig)",
+   Callback = function()
+       Rayfield:Notify({Title = "Anims Loaded", Content = "Executing Pastebin stream... Make sure character is R6!", Duration = 3})
+       task.wait(0.5)
+       pcall(function()
+           loadstring(game:HttpGet("https://pastebin.com/raw/TQGaAivj"))()
+       end)
+   end,
+})
+
+TrollTab:CreateButton({
+   Name = "🖐️ Inject Hand FE Net Manipulation Tool",
+   Callback = function()
+       Rayfield:Notify({Title = "Troll Matrix", Content = "Running raw github hand script...", Duration = 2})
+       task.wait(0.5)
+       pcall(function()
+           loadstring(game:HttpGet("https://raw.githubusercontent.com/ian49972/SCRIPTS/refs/heads/main/hand"))()
+       end)
+   end,
+})
+
+-- ========================================================================
+-- [ FRUIT SNIPER MODULE ]
+-- ========================================================================
+SnipeTab:CreateSection("Physical Fruit Locator")
+
+local function TweenToTarget(targetCFrame)
+    local character = Player.Character
+    local hrp = character and character:FindFirstChild("HumanoidRootPart")
+    if hrp then
+        local distance = (hrp.Position - targetCFrame.p).Magnitude
+        local speed = 150
+        local tweenInfo = TweenInfo.new(distance / speed, Enum.EasingStyle.Linear)
+        local tween = TweenService:Create(hrp, tweenInfo, {CFrame = targetCFrame})
+        tween:Play()
+    end
+end
+
+SnipeTab:CreateButton({
+   Name = "🎯 Teleport to Nearest Real Spawned Fruit",
+   Callback = function()
+       local NearestFruit = nil
+       local MinDistance = math.huge
+       for _, object in pairs(StorageFolder:GetChildren()) do
+           if object:IsA("Tool") and (object.Name:find("Fruit") or object:FindFirstChild("Fruit")) and object:FindFirstChild("Handle") then
+               local character = Player.Character
+               local hrp = character and character:FindFirstChild("HumanoidRootPart")
+               if hrp then
+                   local dist = (hrp.Position - object.Handle.Position).Magnitude
+                   if dist < MinDistance then
+                       MinDistance = dist
+                       NearestFruit = object
+                   end
+               end
+           end
+       end
+       if NearestFruit then
+           TweenToTarget(NearestFruit.Handle.CFrame + Vector3.new(0, 3, 0))
+       else
+           Rayfield:Notify({Title = "Scan Complete", Content = "No real items found on server geometry.", Duration = 3})
+       end
+   end,
+})
+
+-- ========================================================================
+-- [ KEYLESS MOVEMENT TAB (EVENT-DRIVEN & LAG-FREE) ]
+-- ========================================================================
+MovementTab:CreateSection("Performance Tweak Modifiers")
+
+MovementTab:CreateToggle({
+   Name = "Enable Speed Hack",
+   CurrentValue = false,
+   Callback = function(Value)
+       SpeedEnabled = Value
+       if SpeedEnabled then
+           if not SpeedConnection then
+               SpeedConnection = RunRef.RenderStepped:Connect(function()
+                   if SpeedEnabled and Player.Character and Player.Character:FindFirstChild("Humanoid") then
+                       Player.Character.Humanoid.WalkSpeed = CustomSpeed
+                   end
+               end)
+           end
+       else
+           if SpeedConnection then SpeedConnection:Disconnect() SpeedConnection = nil end
+           if Player.Character and Player.Character:FindFirstChild("Humanoid") then
+               Player.Character.Humanoid.WalkSpeed = 16
+           end
+       end
+   end,
+})
+
+MovementTab:CreateSlider({
+   Name = "Adjust Target Velocity",
+   Min = 16,
+   Max = 250,
+   CurrentValue = 50,
+   Callback = function(Value) CustomSpeed = Value end,
+})
